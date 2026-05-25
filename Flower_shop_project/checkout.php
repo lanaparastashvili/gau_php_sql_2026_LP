@@ -104,7 +104,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_order'])) {
             ჩვენი კურიერი უმოკლეს დროში დაგიკავშირდებათ მითითებულ საკონტაქტო ნომერზე შეკვეთის დეტალების დასაზუსტებლად.
         </p>
         <div>
-            
+
             <a href="catalog.php" class="btn btn-secondary">კატალოგში დაბრუნება 🛍️</a>
         </div>
     </div>
