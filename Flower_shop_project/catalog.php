@@ -134,7 +134,6 @@ if (!$result) {
     } else {
     ?>
         <div class="empty-state glass" style="grid-column: 1 / -1;">
-            <div class="empty-icon">🌸🔍</div>
             <h2>ყვავილები ვერ მოიძებნა</h2>
             <p>სცადეთ სხვა სიტყვით ძებნა ან შეცვალეთ ფილტრის პარამეტრები.</p>
             <a href="catalog.php" class="btn btn-secondary">კატალოგის გასუფთავება</a>
