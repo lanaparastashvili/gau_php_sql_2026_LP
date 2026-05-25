@@ -88,9 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="auth-links">
         ახალი ხართ საიტზე? <a href="register.php">რეგისტრაცია</a>
         <br><br>
-        <span style="font-size: 0.8rem; color: var(--gray);">ტესტირებისთვის გამოიყენეთ:<br>
-        ადმინი: <b>admin</b> / პაროლი: <b>admin123</b><br>
-        მომხმარებელი: <b>nino</b> / პაროლი: <b>admin123</b></span>
+      
     </div>
 </div>
 

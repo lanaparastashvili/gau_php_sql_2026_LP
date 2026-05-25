@@ -33,7 +33,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     imagePreview.src = "assets/images/" + val;
                 }
             } else {
-                imagePreview.src = "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=100&q=80";
             }
         });
     }
