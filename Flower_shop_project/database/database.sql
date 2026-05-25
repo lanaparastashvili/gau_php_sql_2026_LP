@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS `flowers` (
     `name` VARCHAR(255) NOT NULL,
     `description` TEXT,
     `price` DECIMAL(10,2) NOT NULL,
-    `image_url` VARCHAR(255) DEFAULT NULL,
+    `image_url` VARCHAR(255) DEFAULT NULL ,
     `stock` INT DEFAULT 0,
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (`category_id`) REFERENCES `categories`(`id`) ON DELETE CASCADE
@@ -79,7 +79,7 @@ INSERT INTO `categories` (`id`, `name`, `description`) VALUES
 
 -- ყვავილები
 INSERT INTO `flowers` (`id`, `category_id`, `name`, `description`, `price`, `image_url`, `stock`) VALUES
-(1, 1, 'წითელი ვარდების პრემიუმ თაიგული', '25 ცალი პრემიუმ ხარისხის წითელი ვარდისგან შემდგარი კლასიკური თაიგული, რომელიც სიყვარულის საუკეთესო გამოხატულებაა.', 75.00, 'rose_red.jpg', 15),
+(1, 1, 'წითელი ვარდების პრემიუმ თაიგული', '25 ცალი პრემიუმ ხარისხის წითელი ვარდისგან შემდგარი კლასიკური თაიგული, რომელიც სიყვარულის საუკეთესო გამოხატულებაა.', 75.00, 'rose.jpg', 15),
 (2, 1, 'ნაზი ვარდისფერი ვარდები', 'ნაზი ვარდისფერი ვარდების კომპოზიცია ულამაზეს შეფუთვაში, იდეალურია საჩუქრად.', 65.00, 'rose_pink.jpg', 10),
 (3, 2, 'გაზაფხულის ტიტების მიქსი', 'სხვადასხვა ფერის ნაზი გაზაფხულის ტიტების 19-ცალიანი თაიგული, რომელიც პოზიტიურ განწყობას ქმნის.', 45.00, 'tulips_mix.jpg', 20),
 (4, 3, 'დეკორატიული მონსტერა', 'მონსტერა (Monstera Deliciosa) ქოთანში - ულამაზესი, დიდი ფოთლებით, რომელიც ნებისმიერ ინტერიერს გაალამაზებს.', 35.00, 'monstera.jpg', 8),
@@ -93,6 +93,7 @@ INSERT INTO `users` (`id`, `username`, `email`, `password`, `role`) VALUES
 (1, 'admin', 'admin@floralux.ge', '$2y$10$g5H.rFm7WkWGZ2x/rGZ4O.EwBqP2J7m0b/2lqg.7wL8G5U9Y8t6xG', 'admin'),
 (2, 'nino', 'nino@gmail.com', '$2y$10$g5H.rFm7WkWGZ2x/rGZ4O.EwBqP2J7m0b/2lqg.7wL8G5U9Y8t6xG', 'customer'),
 (3, 'giorgi', 'giorgi@gmail.com', '$2y$10$g5H.rFm7WkWGZ2x/rGZ4O.EwBqP2J7m0b/2lqg.7wL8G5U9Y8t6xG', 'customer');
+(4, 'lana', 'lana@gmail.com', 'lana2006', 'admin');
 
 -- შეკვეთები
 INSERT INTO `orders` (`id`, `user_id`, `total_price`, `status`) VALUES

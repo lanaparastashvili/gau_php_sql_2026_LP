@@ -17,26 +17,23 @@ $current_admin_page = basename($_SERVER['PHP_SELF']);
     <aside class="glass admin-sidebar">
         <h3 style="margin-bottom: 1.5rem; text-align: center; color: var(--primary); font-weight: 800;">🛠️ მართვის პანელი</h3>
         <ul class="admin-menu">
-            <li class="<?php echo $current_admin_page == 'admin_dashboard.php' ? 'active' : ''; ?>">
-                <a href="admin_dashboard.php">📊 დეშბორდი</a>
-            </li>
             <li class="<?php echo $current_admin_page == 'admin_flowers.php' ? 'active' : ''; ?>">
-                <a href="admin_flowers.php">🌸 ყვავილები</a>
+                <a href="admin_flowers.php"> ყვავილები</a>
             </li>
             <li class="<?php echo $current_admin_page == 'admin_categories.php' ? 'active' : ''; ?>">
-                <a href="admin_categories.php">📂 კატეგორიები</a>
+                <a href="admin_categories.php">კატეგორიები</a>
             </li>
             <li class="<?php echo $current_admin_page == 'admin_orders.php' ? 'active' : ''; ?>">
-                <a href="admin_orders.php">🛒 შეკვეთები</a>
+                <a href="admin_orders.php"> შეკვეთები</a>
             </li>
             <li class="<?php echo $current_admin_page == 'admin_users.php' ? 'active' : ''; ?>">
-                <a href="admin_users.php">👤 მომხმარებლები</a>
+                <a href="admin_users.php"> მომხმარებლები</a>
             </li>
             <li class="<?php echo $current_admin_page == 'admin_reviews.php' ? 'active' : ''; ?>">
-                <a href="admin_reviews.php">💬 შეფასებები</a>
+                <a href="admin_reviews.php"> შეფასებები</a>
             </li>
             <li style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
-                <a href="index.php" style="color: var(--secondary);">🏠 საიტზე დაბრუნება</a>
+                <a href="index.php" style="color: var(--secondary);"> საიტზე დაბრუნება</a>
             </li>
         </ul>
     </aside>

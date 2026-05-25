@@ -3,6 +3,9 @@
 require_once 'header.php';
 require_once 'admin_sidebar.php';
 
+/** @var mysqli $conn */
+global $conn;
+
 // 1. შეფასების წაშლა (Delete Review)
 if (isset($_GET['delete'])) {
     $delete_id = (int)$_GET['delete'];
@@ -32,7 +35,7 @@ $reviews_query = "SELECT r.*, u.username, f.name as flower_name
 $reviews_result = mysqli_query($conn, $reviews_query);
 ?>
 
-<h2 style="margin-bottom: 2rem;">💬 შეფასებების მართვა</h2>
+<h2 style="margin-bottom: 2rem;"> შეფასებების მართვა</h2>
 
 <table class="admin-table glass">
     <thead>
@@ -53,8 +56,8 @@ $reviews_result = mysqli_query($conn, $reviews_query);
                 ?>
                 <tr>
                     <td>#<?php echo $review['id']; ?></td>
-                    <td>👤 <b><?php echo htmlspecialchars($review['username']); ?></b></td>
-                    <td>🌸 <?php echo htmlspecialchars($review['flower_name']); ?></td>
+                    <td> <b><?php echo htmlspecialchars($review['username']); ?></b></td>
+                    <td> <?php echo htmlspecialchars($review['flower_name']); ?></td>
                     <td>
                         <span class="stars" style="font-size: 0.95rem;">
                             <?php 
@@ -72,7 +75,7 @@ $reviews_result = mysqli_query($conn, $reviews_query);
                         <a href="admin_reviews.php?delete=<?php echo $review['id']; ?>" 
                            onclick="return confirm('დარწმუნებული ხართ, რომ გსურთ შეფასების წაშლა?')" 
                            class="btn btn-danger btn-sm" style="padding: 0.25rem 0.5rem;">
-                            🗑️ წაშლა
+                             წაშლა
                         </a>
                     </td>
                 </tr>
@@ -85,8 +88,8 @@ $reviews_result = mysqli_query($conn, $reviews_query);
     </tbody>
 </table>
 
-</div> <!-- admin-content end -->
-</div> <!-- admin-layout end -->
+</div>
+</div> 
 
 <?php
 require_once 'footer.php';

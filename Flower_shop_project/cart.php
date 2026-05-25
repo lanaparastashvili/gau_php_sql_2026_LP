@@ -2,6 +2,34 @@
 // cart.php - კალათის გვერდი
 require_once 'header.php';
 
+// Ensure the database connection is available.
+if (!isset($conn)) {
+    foreach (['db.php', 'config.php', 'connection.php', 'connect.php'] as $db_file) {
+        $path = __DIR__ . '/' . $db_file;
+        if (file_exists($path)) {
+            require_once $path;
+            break;
+        }
+    }
+
+    // Some bootstrap files use alternative connection variable names.
+    if (!isset($conn)) {
+        if (isset($connection)) {
+            $conn = $connection;
+        } elseif (isset($db_connection)) {
+            $conn = $db_connection;
+        } elseif (isset($mysqli)) {
+            $conn = $mysqli;
+        } elseif (isset($db)) {
+            $conn = $db;
+        }
+    }
+}
+
+if (!isset($conn)) {
+    die('Database connection is not available.');
+}
+
 // კალათის სესიის მასივის ინიციალიზაცია (თუ არ არსებობს)
 if (!isset($_SESSION['cart'])) {
     $_SESSION['cart'] = [];
@@ -94,7 +122,7 @@ if ($action === 'clear') {
 <?php if (empty($_SESSION['cart'])): ?>
     <!-- თუ კალათა ცარიელია -->
     <div class="empty-state glass">
-        <div class="empty-icon">🛒💨</div>
+        <div class="empty-icon"></div>
         <h2>თქვენი კალათა ცარიელია</h2>
         <p>დაათვალიერეთ ჩვენი კატალოგი და შეარჩიეთ ულამაზესი ყვავილები.</p>
         <a href="catalog.php" class="btn btn-primary">ყვავილების არჩევა</a>

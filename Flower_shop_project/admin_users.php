@@ -68,7 +68,7 @@ $list_query = "SELECT * FROM users ORDER BY role ASC, id DESC";
 $list_result = mysqli_query($conn, $list_query);
 ?>
 
-<h2 style="margin-bottom: 2rem;">👥 მომხმარებლების მართვა</h2>
+<h2 style="margin-bottom: 2rem;">მომხმარებლების მართვა</h2>
 
 <table class="admin-table glass">
     <thead>
@@ -90,8 +90,8 @@ $list_result = mysqli_query($conn, $list_query);
                 ?>
                 <tr>
                     <td>#<?php echo $user['id']; ?></td>
-                    <td><b>👤 <?php echo htmlspecialchars($user['username']); ?></b></td>
-                    <td>📧 <?php echo htmlspecialchars($user['email']); ?></td>
+                    <td><b> <?php echo htmlspecialchars($user['username']); ?></b></td>
+                    <td> <?php echo htmlspecialchars($user['email']); ?></td>
                     <td><span class="badge <?php echo $role_class; ?>"><?php echo $role_text; ?></span></td>
                     <td><?php echo date('d.m.Y', strtotime($user['created_at'])); ?></td>
                     <td>
@@ -100,13 +100,13 @@ $list_result = mysqli_query($conn, $list_query);
                             <a href="admin_users.php?toggle_role=<?php echo $user['id']; ?>" 
                                class="btn btn-secondary btn-sm" style="padding: 0.25rem 0.5rem;"
                                title="როლის შეცვლა (Admin / Customer)">
-                                🔄 როლი
+                                როლის შეცვლა
                             </a>
                             <!-- წაშლის ღილაკი -->
                             <a href="admin_users.php?delete=<?php echo $user['id']; ?>" 
                                onclick="return confirm('დარწმუნებული ხართ, რომ გსურთ მომხმარებლის წაშლა? წაიშლება მისი ყველა შეკვეთა და შეფასებაც!')" 
                                class="btn btn-danger btn-sm" style="padding: 0.25rem 0.5rem;">
-                                🗑️ წაშლა
+                                 წაშლა
                             </a>
                         <?php else: ?>
                             <span style="font-size: 0.8rem; color: var(--gray); font-style: italic;">თქვენ (მიმდინარე)</span>

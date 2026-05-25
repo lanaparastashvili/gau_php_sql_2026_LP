@@ -23,7 +23,7 @@ $flower_result = mysqli_query($conn, $flower_query);
 ?>
 
 <!-- Hero სექცია -->
-<img  class="hero-image" src = "image/3.jpg" >
+<img  class="hero-image" src = "assets/image/3.jpg" >
 <section class="hero glass">
     
     <div class="hero-content">
@@ -45,7 +45,7 @@ $flower_result = mysqli_query($conn, $flower_query);
     <div class="categories-grid">
         <?php 
         if ($cat_result && mysqli_num_rows($cat_result) > 0) {
-            $icons = ['🌹', '🌷', '🌿', '🌸', '🌺'];
+            $icons = ['', '', '', '', ''];
             $i = 0;
             while ($category = mysqli_fetch_assoc($cat_result)) {
                 $icon = $icons[$i % count($icons)];
@@ -65,38 +65,6 @@ $flower_result = mysqli_query($conn, $flower_query);
     </div>
 </section>
 
-<!-- რჩეული ყვავილების სექცია (გამოაქვს ინფორმაცია Table 2: flowers) -->
-<section class="section-padding">
-    <h2 class="section-title center-title">ჩვენი რჩეული თაიგულები</h2>
-    <div class="products-grid">
-        <?php 
-        if ($flower_result && mysqli_num_rows($flower_result) > 0) {
-            while ($flower = mysqli_fetch_assoc($flower_result)) {
-                ?>
-                <div class="product-card glass">
-                    <div class="product-image">
-               
-                    </div>
-                    <div class="product-details">
-                        <h3 class="product-name"><?php echo htmlspecialchars($flower['name']); ?></h3>
-                        <p class="product-desc"><?php echo htmlspecialchars($flower['description']); ?></p>
-                        <div class="product-footer">
-                            <span class="product-price"><?php echo number_format($flower['price'], 2); ?> ₾</span>
-                            <a href="flower_detail.php?id=<?php echo $flower['id']; ?>" class="btn btn-outline btn-sm">დეტალურად 👁️</a>
-                        </div>
-                    </div>
-                </div>
-                <?php
-            }
-        } else {
-            echo '<p style="text-align: center; width: 100%;">ყვავილები ვერ მოიძებნა.</p>';
-        }
-        ?>
-    </div>
-    <div style="text-align: center;">
-        <a href="catalog.php" class="btn btn-secondary">ყველა ყვავილის ნახვა ➡️</a>
-    </div>
-</section>
 
 <section class="section-padding glass" style="margin-top: 2rem; padding: 3rem 2rem; border-radius: var(--radius-lg);">
     <h2 class="section-title center-title">ჩვენი უპირატესობები</h2>

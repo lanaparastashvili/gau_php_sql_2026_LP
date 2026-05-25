@@ -3,6 +3,18 @@
 require_once 'header.php';
 require_once 'admin_sidebar.php';
 
+if (!isset($conn)) {
+    if (file_exists(__DIR__ . '/db.php')) {
+        require_once __DIR__ . '/db.php';
+    } elseif (file_exists(__DIR__ . '/db_connect.php')) {
+        require_once __DIR__ . '/db_connect.php';
+    } elseif (file_exists(__DIR__ . '/connect.php')) {
+        require_once __DIR__ . '/connect.php';
+    } elseif (file_exists(__DIR__ . '/database.php')) {
+        require_once __DIR__ . '/database.php';
+    }
+}
+
 $errors = [];
 $edit_mode = false;
 $edit_id = 0;
@@ -101,13 +113,13 @@ $list_query = "SELECT c.*, COUNT(f.id) as flower_count
 $list_result = mysqli_query($conn, $list_query);
 ?>
 
-<h2 style="margin-bottom: 2rem;">📂 კატეგორიების მართვა</h2>
+<h2 style="margin-bottom: 2rem;">კატეგორიების მართვა</h2>
 
 <div style="display: grid; grid-template-columns: 1.2fr 1.8fr; gap: 2rem; align-items: start;">
     
     <!-- კატეგორიის დამატება / რედაქტირება (Form) -->
     <div class="glass" style="padding: 1.5rem; border-radius: var(--radius-md);">
-        <h3><?php echo $edit_mode ? '✏️ კატეგორიის რედაქტირება' : '➕ ახალი კატეგორია'; ?></h3>
+        <h3><?php echo $edit_mode ? ' კატეგორიის რედაქტირება' : ' ახალი კატეგორია'; ?></h3>
         
         <?php if (!empty($errors)): ?>
             <div class="alert alert-error" style="margin-top: 1rem;">
@@ -131,7 +143,7 @@ $list_result = mysqli_query($conn, $list_query);
             </div>
             
             <button type="submit" class="btn btn-primary" style="width: 100%;">
-                <?php echo $edit_mode ? '💾 განახლება' : '➕ დამატება'; ?>
+                <?php echo $edit_mode ? ' განახლება' : 'დამატება'; ?>
             </button>
             
             <?php if ($edit_mode): ?>
@@ -163,10 +175,10 @@ $list_result = mysqli_query($conn, $list_query);
                             <td style="font-size: 0.85rem; color: var(--gray);"><?php echo htmlspecialchars($cat['description']); ?></td>
                             <td><span class="badge badge-customer"><?php echo $cat['flower_count']; ?> ყვავილი</span></td>
                             <td>
-                                <a href="admin_categories.php?edit=<?php echo $cat['id']; ?>" class="btn btn-secondary btn-sm" style="padding: 0.25rem 0.5rem;">✏️</a>
+                                <a href="admin_categories.php?edit=<?php echo $cat['id']; ?>" class="btn btn-secondary btn-sm" style="padding: 0.25rem 0.5rem;">edit</a>
                                 <a href="admin_categories.php?delete=<?php echo $cat['id']; ?>" 
                                    onclick="return confirm('დარწმუნებული ხართ, რომ გსურთ კატეგორიის წაშლა? წაიშლება მასში შემავალი ყველა ყვავილიც!')" 
-                                   class="btn btn-danger btn-sm" style="padding: 0.25rem 0.5rem;">🗑️</a>
+                                   class="btn btn-danger btn-sm" style="padding: 0.25rem 0.5rem;">delete</a>
                             </td>
                         </tr>
                         <?php

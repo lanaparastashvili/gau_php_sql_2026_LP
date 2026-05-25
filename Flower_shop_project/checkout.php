@@ -2,6 +2,19 @@
 // checkout.php - შეკვეთის გაფორმება
 require_once 'header.php';
 
+// Ensure database connection is available
+if (!isset($conn)) {
+    $dbFile = __DIR__ . '/db.php';
+    if (file_exists($dbFile)) {
+        require_once $dbFile;
+    } else {
+        $conn = mysqli_connect('localhost', 'root', '', 'flower_shop_project');
+        if (!$conn) {
+            die('Database connection failed: ' . mysqli_connect_error());
+        }
+    }
+}
+
 // 1. მომხმარებლის ავტორიზაციის შემოწმება
 if (!isLoggedIn()) {
     $_SESSION['error_msg'] = "შეკვეთის გასაფორმებლად გთხოვთ გაიაროთ ავტორიზაცია!";
@@ -91,7 +104,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_order'])) {
             ჩვენი კურიერი უმოკლეს დროში დაგიკავშირდებათ მითითებულ საკონტაქტო ნომერზე შეკვეთის დეტალების დასაზუსტებლად.
         </p>
         <div>
-            <a href="my_orders.php" class="btn btn-primary">ჩემი შეკვეთების ისტორია 📋</a>
+            
             <a href="catalog.php" class="btn btn-secondary">კატალოგში დაბრუნება 🛍️</a>
         </div>
     </div>

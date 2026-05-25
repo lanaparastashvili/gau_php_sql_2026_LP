@@ -84,7 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 
 <div class="auth-wrapper glass">
-    <h2 class="auth-title">რეგისტრაცია 🌸</h2>
+    <h2 class="auth-title">რეგისტრაცია </h2>
 
 
     <?php if (!empty($errors)): ?>

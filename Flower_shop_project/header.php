@@ -45,9 +45,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
                 
                 <?php if (isLoggedIn()): ?>
                     
-                    <li class="<?php echo $current_page == 'my_orders.php' ? 'active' : ''; ?>">
-                        <a href="my_orders.php">ჩემი შეკვეთები</a>
-                    </li>
+                   
                     
                     <?php if (isAdmin()): ?>
                         

@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $description = trim($_POST['description']);
     $price = (float)$_POST['price'];
     $stock = (int)$_POST['stock'];
-    $image_url = trim($_POST['image_url']);
+    $image = trim($_POST['image']); // ჩანაცვლდა image-ით
     $flower_id = isset($_POST['flower_id']) ? (int)$_POST['flower_id'] : 0;
 
     if (empty($name)) $errors[] = "ყვავილის სახელი აუცილებელია!";
@@ -60,11 +60,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($errors)) {
         if ($flower_id > 0) {
-            // განახლება (Update)
-            $update_query = "UPDATE flowers SET category_id = ?, name = ?, description = ?, price = ?, image_url = ?, stock = ? WHERE id = ?";
+            // განახლება (Update) -> ბაზაში მიდის სწორი სვეტი `image`
+            $update_query = "UPDATE flowers SET category_id = ?, name = ?, description = ?, price = ?, image = ?, stock = ? WHERE id = ?";
             $stmt = mysqli_prepare($conn, $update_query);
             if ($stmt) {
-                mysqli_stmt_bind_param($stmt, "issdsii", $category_id, $name, $description, $price, $image_url, $stock, $flower_id);
+                mysqli_stmt_bind_param($stmt, "issdsii", $category_id, $name, $description, $price, $image, $stock, $flower_id);
                 if (mysqli_stmt_execute($stmt)) {
                     $_SESSION['success_msg'] = "ყვავილი წარმატებით განახლდა!";
                 } else {
@@ -73,11 +73,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 mysqli_stmt_close($stmt);
             }
         } else {
-            // დამატება (Create)
-            $insert_query = "INSERT INTO flowers (category_id, name, description, price, image_url, stock) VALUES (?, ?, ?, ?, ?, ?)";
+            // დამატება (Create) -> ბაზაში მიდის სწორი სვეტი `image`
+            $insert_query = "INSERT INTO flowers (category_id, name, description, price, image, stock) VALUES (?, ?, ?, ?, ?, ?)";
             $stmt = mysqli_prepare($conn, $insert_query);
             if ($stmt) {
-                mysqli_stmt_bind_param($stmt, "issdsi", $category_id, $name, $description, $price, $image_url, $stock);
+                mysqli_stmt_bind_param($stmt, "issdsi", $category_id, $name, $description, $price, $image, $stock);
                 if (mysqli_stmt_execute($stmt)) {
                     $_SESSION['success_msg'] = "ყვავილი წარმატებით დაემატა!";
                 } else {
@@ -110,7 +110,7 @@ if (isset($_GET['edit'])) {
             $edit_price = $flower['price'];
             $edit_stock = $flower['stock'];
             $edit_category_id = $flower['category_id'];
-            $edit_image = $flower['image_url'];
+            $edit_image = $flower['image']; // ჩანაცვლდა image-ით
         }
     }
 }
@@ -127,9 +127,8 @@ $list_result = mysqli_query($conn, $list_query);
 
 <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; align-items: start;">
     
-    <!-- დამატება / რედაქტირება (Form) -->
     <div class="glass" style="padding: 1.5rem; border-radius: var(--radius-md);">
-        <h3><?php echo $edit_mode ? '✏️ ყვავილის რედაქტირება' : '➕ ახალი ყვავილი'; ?></h3>
+        <h3><?php echo $edit_mode ? '📝 ყვავილის რედაქტირება' : '✨ ახალი ყვავილი'; ?></h3>
         
         <?php if (!empty($errors)): ?>
             <div class="alert alert-error" style="margin-top: 1rem;">
@@ -170,8 +169,8 @@ $list_result = mysqli_query($conn, $list_query);
             </div>
 
             <div class="form-group">
-                <label for="image_url">სურათის სახელი (მაგ: rose_red.jpg):</label>
-                <input type="text" name="image_url" id="image_url" class="form-control" value="<?php echo htmlspecialchars($edit_image); ?>" placeholder="flower.jpg (ან დატოვეთ ცარიელი)">
+                <label for="image">სურათის სახელი (მაგ: rose.jpg):</label>
+                <input type="text" name="image" id="image" class="form-control" value="<?php echo htmlspecialchars($edit_image); ?>" placeholder="flower.jpg (ან დატოვეთ ცარიელი)">
             </div>
             
             <div class="form-group">
@@ -180,7 +179,7 @@ $list_result = mysqli_query($conn, $list_query);
             </div>
             
             <button type="submit" class="btn btn-primary" style="width: 100%;">
-                <?php echo $edit_mode ? '💾 განახლება' : '➕ დამატება'; ?>
+                <?php echo $edit_mode ? 'განახლება' : 'დამატება'; ?>
             </button>
             
             <?php if ($edit_mode): ?>
@@ -189,7 +188,6 @@ $list_result = mysqli_query($conn, $list_query);
         </form>
     </div>
 
-    <!-- ყვავილების სია (Table) -->
     <div>
         <table class="admin-table glass">
             <thead>
@@ -209,9 +207,9 @@ $list_result = mysqli_query($conn, $list_query);
                         <tr>
                             <td>
                                 <div style="display: flex; align-items: center; gap: 0.75rem;">
-                                    <img src="assets/images/<?php echo !empty($flower['image_url']) ? htmlspecialchars($flower['image_url']) : 'default_flower.jpg'; ?>" 
+                                    <img src="./assets/image/<?php echo !empty($flower['image']) ? htmlspecialchars($flower['image']) : 'rose.jpg'; ?>" 
                                          style="width: 40px; height: 40px; border-radius: var(--radius-sm); object-fit: cover;"
-                                         onerror="this.src='https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=100&q=80'">
+                                         onerror="this.src='./assets/image/rose.jpg'">
                                     <div>
                                         <b style="font-size: 0.9rem;"><?php echo htmlspecialchars($flower['name']); ?></b>
                                     </div>
@@ -223,14 +221,14 @@ $list_result = mysqli_query($conn, $list_query);
                                 <?php if ($flower['stock'] > 0): ?>
                                     <span class="badge badge-completed"><?php echo $flower['stock']; ?> ცალი</span>
                                 <?php else: ?>
-                                    <span class="badge badge-pending">ამოიწურა</span>
+                                    <span class="badge badge-cancelled">ამოიწურა</span>
                                 <?php endif; ?>
                             </td>
                             <td>
-                                <a href="admin_flowers.php?edit=<?php echo $flower['id']; ?>" class="btn btn-secondary btn-sm" style="padding: 0.25rem 0.5rem;">✏️</a>
+                                <a href="admin_flowers.php?edit=<?php echo $flower['id']; ?>" class="btn btn-secondary btn-sm" style="padding: 0.25rem 0.5rem;">შეცვლა</a>
                                 <a href="admin_flowers.php?delete=<?php echo $flower['id']; ?>" 
                                    onclick="return confirm('დარწმუნებული ხართ, რომ გსურთ ყვავილის წაშლა?')" 
-                                   class="btn btn-danger btn-sm" style="padding: 0.25rem 0.5rem;">🗑️</a>
+                                   class="btn btn-danger btn-sm" style="padding: 0.25rem 0.5rem;">წაშლა</a>
                             </td>
                         </tr>
                         <?php
@@ -245,8 +243,8 @@ $list_result = mysqli_query($conn, $list_query);
 
 </div>
 
-</div> <!-- admin-content end -->
-</div> <!-- admin-layout end -->
+</main>
+</div>
 
 <?php
 require_once 'footer.php';

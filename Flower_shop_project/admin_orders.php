@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'])) {
     exit;
 }
 
-// 2. ყველა შეკვეთის წამოღება მომხმარებლის სახელით (Joins Table 4: orders და Table 3: users)
+// 2. ყველა შეკვეთის წამოღება მომხმარებლის სახელით
 $orders_query = "SELECT o.*, u.username 
                  FROM orders o 
                  JOIN users u ON o.user_id = u.id 
@@ -34,7 +34,7 @@ $orders_query = "SELECT o.*, u.username
 $orders_result = mysqli_query($conn, $orders_query);
 ?>
 
-<h2 style="margin-bottom: 2rem;">🛒 შეკვეთების მართვა</h2>
+<h2 style="margin-bottom: 2rem;">📦 შეკვეთების მართვა</h2>
 
 <div style="display: flex; flex-direction: column; gap: 2rem;">
     <?php 
@@ -42,8 +42,8 @@ $orders_result = mysqli_query($conn, $orders_query);
         while ($order = mysqli_fetch_assoc($orders_result)): 
             $order_id = $order['id'];
             
-            // შეკვეთის ნივთების წამოღება (Joins Table 5 და Table 2)
-            $items_query = "SELECT oi.*, f.name as flower_name, f.image_url 
+            // შეკვეთის ნივთების წამოღება (ვიყენებთ სწორ `image` სვეტს)
+            $items_query = "SELECT oi.*, f.name as flower_name, f.image 
                             FROM order_items oi 
                             JOIN flowers f ON oi.flower_id = f.id 
                             WHERE oi.order_id = ?";
@@ -61,7 +61,6 @@ $orders_result = mysqli_query($conn, $orders_query);
                 $status_class = 'badge-cancelled';
             }
             ?>
-            <!-- შეკვეთის ბლოკი -->
             <div class="glass" style="padding: 1.5rem; border-radius: var(--radius-md);">
                 <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                     <div>
@@ -69,7 +68,6 @@ $orders_result = mysqli_query($conn, $orders_query);
                         <span style="font-size: 0.85rem; color: var(--gray);">მყიდველი: <b>👤 <?php echo htmlspecialchars($order['username']); ?></b> | თარიღი: <?php echo date('d.m.Y H:i', strtotime($order['order_date'])); ?></span>
                     </div>
                     
-                    <!-- სტატუსის განახლების ფორმა -->
                     <div style="display: flex; align-items: center; gap: 1rem;">
                         <span class="badge <?php echo $status_class; ?>"><?php echo $order['status']; ?></span>
                         
@@ -86,18 +84,20 @@ $orders_result = mysqli_query($conn, $orders_query);
                     </div>
                 </div>
 
-                <!-- ნივთების სია -->
-                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
                     <?php 
                     if ($items_result && mysqli_num_rows($items_result) > 0) {
                         while ($item = mysqli_fetch_assoc($items_result)) {
+                            $photo_name = $item['image'];
                             ?>
-                            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem;">
-                                <div style="display: flex; align-items: center; gap: 0.75rem;">
-                                    <img src="assets/images/<?php echo !empty($item['image_url']) ? htmlspecialchars($item['image_url']) : 'default_flower.jpg'; ?>" 
-                                         style="width: 40px; height: 40px; border-radius: var(--radius-sm); object-fit: cover;"
-                                         alt="<?php echo htmlspecialchars($item['flower_name']); ?>"
-                                         onerror="this.src='https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=100&q=80'">
+                            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; border-bottom: 1px dashed rgba(0,0,0,0.05); padding-bottom: 0.5rem;">
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <?php if (!empty($photo_name)): ?>
+                                        <img src="./assets/image/<?php echo htmlspecialchars($photo_name); ?>" alt="flower" style="width: 45px; height: 45px; object-fit: cover; border-radius: 6px;">
+                                    <?php else: ?>
+                                        <img src="./assets/image/rose.jpg" alt="default flower" style="width: 45px; height: 45px; object-fit: cover; border-radius: 6px;">
+                                    <?php endif; ?>
+                                    
                                     <div>
                                         <strong><?php echo htmlspecialchars($item['flower_name']); ?></strong><br>
                                         <span style="font-size: 0.75rem; color: var(--gray);"><?php echo $item['quantity']; ?> ცალი × <?php echo number_format($item['price'], 2); ?> ₾</span>
@@ -128,9 +128,6 @@ $orders_result = mysqli_query($conn, $orders_query);
     <?php endif; ?>
 </div>
 
-</div> <!-- admin-content end -->
-</div> <!-- admin-layout end -->
-
-<?php
+</main> </div> <?php
 require_once 'footer.php';
 ?>
