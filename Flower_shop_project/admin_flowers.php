@@ -1,5 +1,5 @@
 <?php
-// admin_flowers.php - ყვავილების მართვა (CRUD)
+
 require_once 'header.php';
 require_once 'admin_sidebar.php';
 
@@ -13,7 +13,7 @@ $edit_stock = 0;
 $edit_category_id = 0;
 $edit_image = '';
 
-// 1. ყველა კატეგორიის წამოღება (Dropdown ფორმისთვის)
+// 1. ყველა კატეგორიის წამოღება 
 $cat_query = "SELECT * FROM categories";
 $cat_result = mysqli_query($conn, $cat_query);
 $categories = [];
@@ -23,7 +23,7 @@ if ($cat_result) {
     }
 }
 
-// 2. ყვავილის წაშლა (Delete)
+// 2. ყვავილის წაშლა 
 if (isset($_GET['delete'])) {
     $delete_id = (int)$_GET['delete'];
     if ($delete_id > 0) {
@@ -43,14 +43,14 @@ if (isset($_GET['delete'])) {
     }
 }
 
-// 3. ყვავილის დამატება ან განახლება (Create / Update)
+// 3. ყვავილის დამატება ან განახლება 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name']);
     $category_id = (int)$_POST['category_id'];
     $description = trim($_POST['description']);
     $price = (float)$_POST['price'];
     $stock = (int)$_POST['stock'];
-    $image = trim($_POST['image']); // ჩანაცვლდა image-ით
+    $image = trim($_POST['image']); 
     $flower_id = isset($_POST['flower_id']) ? (int)$_POST['flower_id'] : 0;
 
     if (empty($name)) $errors[] = "ყვავილის სახელი აუცილებელია!";
@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($errors)) {
         if ($flower_id > 0) {
-            // განახლება (Update) -> ბაზაში მიდის სწორი სვეტი `image`
+        
             $update_query = "UPDATE flowers SET category_id = ?, name = ?, description = ?, price = ?, image = ?, stock = ? WHERE id = ?";
             $stmt = mysqli_prepare($conn, $update_query);
             if ($stmt) {
@@ -73,7 +73,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 mysqli_stmt_close($stmt);
             }
         } else {
-            // დამატება (Create) -> ბაზაში მიდის სწორი სვეტი `image`
             $insert_query = "INSERT INTO flowers (category_id, name, description, price, image, stock) VALUES (?, ?, ?, ?, ?, ?)";
             $stmt = mysqli_prepare($conn, $insert_query);
             if ($stmt) {
@@ -91,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// 4. რედაქტირების მონაცემების წამოღება (Edit Setup)
+// 4. რედაქტირების მონაცემების წამოღება 
 if (isset($_GET['edit'])) {
     $edit_id = (int)$_GET['edit'];
     if ($edit_id > 0) {
@@ -110,12 +109,12 @@ if (isset($_GET['edit'])) {
             $edit_price = $flower['price'];
             $edit_stock = $flower['stock'];
             $edit_category_id = $flower['category_id'];
-            $edit_image = $flower['image']; // ჩანაცვლდა image-ით
+            $edit_image = $flower['image']; 
         }
     }
 }
 
-// 5. ყველა ყვავილის წამოღება კატეგორიასთან ერთად (INNER JOIN)
+
 $list_query = "SELECT f.*, c.name as category_name 
                FROM flowers f 
                JOIN categories c ON f.category_id = c.id 
@@ -123,12 +122,12 @@ $list_query = "SELECT f.*, c.name as category_name
 $list_result = mysqli_query($conn, $list_query);
 ?>
 
-<h2 style="margin-bottom: 2rem;">🌸 ყვავილების მართვა</h2>
+<h2 style="margin-bottom: 2rem;"> ყვავილების მართვა</h2>
 
 <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; align-items: start;">
     
     <div class="glass" style="padding: 1.5rem; border-radius: var(--radius-md);">
-        <h3><?php echo $edit_mode ? '📝 ყვავილის რედაქტირება' : '✨ ახალი ყვავილი'; ?></h3>
+        <h3><?php echo $edit_mode ? ' ყვავილის რედაქტირება' : ' ახალი ყვავილი'; ?></h3>
         
         <?php if (!empty($errors)): ?>
             <div class="alert alert-error" style="margin-top: 1rem;">

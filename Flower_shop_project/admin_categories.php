@@ -1,5 +1,5 @@
 <?php
-// admin_categories.php - კატეგორიების მართვა (CRUD)
+
 require_once 'header.php';
 require_once 'admin_sidebar.php';
 
@@ -21,7 +21,7 @@ $edit_id = 0;
 $edit_name = '';
 $edit_desc = '';
 
-// 1. კატეგორიის წაშლა (Delete)
+// 1. კატეგორიის წაშლა 
 if (isset($_GET['delete'])) {
     $delete_id = (int)$_GET['delete'];
     if ($delete_id > 0) {
@@ -41,7 +41,7 @@ if (isset($_GET['delete'])) {
     }
 }
 
-// 2. კატეგორიის დამატება ან განახლება (Create / Update)
+// 2. კატეგორიის დამატება ან განახლება 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name']);
     $description = trim($_POST['description']);
@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($errors)) {
         if ($cat_id > 0) {
-            // განახლება (Update)
+            // განახლება 
             $update_query = "UPDATE categories SET name = ?, description = ? WHERE id = ?";
             $stmt = mysqli_prepare($conn, $update_query);
             if ($stmt) {
@@ -66,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 mysqli_stmt_close($stmt);
             }
         } else {
-            // ახლის დამატება (Create)
+            // ახლის დამატება 
             $insert_query = "INSERT INTO categories (name, description) VALUES (?, ?)";
             $stmt = mysqli_prepare($conn, $insert_query);
             if ($stmt) {
@@ -84,7 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// 3. რედაქტირებისთვის მონაცემების წამოღება (Edit Setup)
+// 3.  მონაცემების წამოღება 
 if (isset($_GET['edit'])) {
     $edit_id = (int)$_GET['edit'];
     if ($edit_id > 0) {
@@ -104,7 +104,7 @@ if (isset($_GET['edit'])) {
     }
 }
 
-// 4. ყველა კატეგორიის წამოღება ყვავილების რაოდენობასთან ერთად (LEFT JOIN)
+// 4. ყველა კატეგორიის წამოღება
 $list_query = "SELECT c.*, COUNT(f.id) as flower_count 
                FROM categories c 
                LEFT JOIN flowers f ON c.id = f.category_id 
@@ -117,7 +117,6 @@ $list_result = mysqli_query($conn, $list_query);
 
 <div style="display: grid; grid-template-columns: 1.2fr 1.8fr; gap: 2rem; align-items: start;">
     
-    <!-- კატეგორიის დამატება / რედაქტირება (Form) -->
     <div class="glass" style="padding: 1.5rem; border-radius: var(--radius-md);">
         <h3><?php echo $edit_mode ? ' კატეგორიის რედაქტირება' : ' ახალი კატეგორია'; ?></h3>
         
@@ -152,7 +151,6 @@ $list_result = mysqli_query($conn, $list_query);
         </form>
     </div>
 
-    <!-- კატეგორიების სია (Table) -->
     <div>
         <table class="admin-table glass">
             <thead>

@@ -1,5 +1,4 @@
 <?php
-// catalog.php - ყვავილების კატალოგი
 require_once 'header.php';
 
 if (!isset($conn) || !$conn) {
@@ -9,16 +8,15 @@ if (!isset($conn) || !$conn) {
     }
 }
 
-// 1. ფილტრების პარამეტრების წაკითხვა URL-დან
 $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 $category_filter = isset($_GET['category']) ? (int)$_GET['category'] : 0;
 $sort = isset($_GET['sort']) ? trim($_GET['sort']) : '';
 
-// 2. ყველა კატეგორიის წამოღება (ფილტრის მენიუსთვის)
+// 2. ყველა კატეგორიის წამოღება 
 $cat_query = "SELECT * FROM categories";
 $cat_result = isset($conn) ? mysqli_query($conn, $cat_query) : null;
 
-// 3. დინამიური SQL მოთხოვნის აწყობა მარტივი MySQLi-ში
+
 $query = "SELECT f.*, c.name as category_name 
           FROM flowers f 
           JOIN categories c ON f.category_id = c.id 
@@ -38,7 +36,7 @@ if ($sort === 'price_asc') {
 } elseif ($sort === 'price_desc') {
     $query .= " ORDER BY f.price DESC";
 } else {
-    $query .= " ORDER BY f.id DESC"; // უახლესები
+    $query .= " ORDER BY f.id DESC"; 
 }
 
 $result = mysqli_query($conn, $query);
@@ -79,8 +77,8 @@ if (!$result) {
 
         <select name="sort" onchange="document.getElementById('filterForm').submit()">
             <option value="">სორტირება (ნაგულისხმევი)</option>
-            <option value="price_asc" <?php echo $sort == 'price_asc' ? 'selected' : ''; ?>>ფასი: ზრდადობით 📈</option>
-            <option value="price_desc" <?php echo $sort == 'price_desc' ? 'selected' : ''; ?>>ფასი: კლებადობით 📉</option>
+            <option value="price_asc" <?php echo $sort == 'price_asc' ? 'selected' : ''; ?>>ფასი: ზრდადობით </option>
+            <option value="price_desc" <?php echo $sort == 'price_desc' ? 'selected' : ''; ?>>ფასი: კლებადობით </option>
         </select>
 
         <?php if (!empty($search) || $category_filter > 0 || !empty($sort)): ?>
@@ -94,7 +92,6 @@ if (!$result) {
     if ($result && mysqli_num_rows($result) > 0) {
         while ($flower = mysqli_fetch_assoc($result)) {
             
-            // ვადგენთ სვეტის სწორ სახელს (თავსებადობისთვის)
             $photo_name = '';
             if (isset($flower['image']) && !empty($flower['image'])) {
                 $photo_name = $flower['image'];

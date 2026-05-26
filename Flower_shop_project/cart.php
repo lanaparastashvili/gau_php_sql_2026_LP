@@ -1,8 +1,6 @@
 <?php
-// cart.php - კალათის გვერდი
 require_once 'header.php';
 
-// Ensure the database connection is available.
 if (!isset($conn)) {
     foreach (['db.php', 'config.php', 'connection.php', 'connect.php'] as $db_file) {
         $path = __DIR__ . '/' . $db_file;
@@ -12,7 +10,6 @@ if (!isset($conn)) {
         }
     }
 
-    // Some bootstrap files use alternative connection variable names.
     if (!isset($conn)) {
         if (isset($connection)) {
             $conn = $connection;
@@ -30,7 +27,6 @@ if (!isset($conn)) {
     die('Database connection is not available.');
 }
 
-// კალათის სესიის მასივის ინიციალიზაცია (თუ არ არსებობს)
 if (!isset($_SESSION['cart'])) {
     $_SESSION['cart'] = [];
 }
@@ -43,7 +39,6 @@ if ($action === 'add' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $quantity = isset($_POST['quantity']) ? (int)$_POST['quantity'] : 1;
 
     if ($flower_id > 0 && $quantity > 0) {
-        // მარაგის გადამოწმება ბაზაში
         $stock_query = "SELECT stock, name FROM flowers WHERE id = $flower_id";
         $res = mysqli_query($conn, $stock_query);
         $flower = mysqli_fetch_assoc($res);
@@ -64,7 +59,7 @@ if ($action === 'add' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-// 2. კალათაში რაოდენობის განახლება (Update)
+// 2. კალათაში რაოდენობის განახლება 
 if ($action === 'update' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $quantities = isset($_POST['qty']) ? $_POST['qty'] : [];
 
@@ -97,7 +92,7 @@ if ($action === 'update' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-// 3. პროდუქტის წაშლა კალათიდან (Remove)
+// 3. პროდუქტის წაშლა კალათიდან 
 if ($action === 'remove') {
     $flower_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
     if ($flower_id > 0 && isset($_SESSION['cart'][$flower_id])) {
@@ -108,7 +103,7 @@ if ($action === 'remove') {
     exit;
 }
 
-// 4. კალათის სრული გასუფთავება (Clear)
+// 4. კალათის სრული გასუფთავება 
 if ($action === 'clear') {
     $_SESSION['cart'] = [];
     $_SESSION['success_msg'] = "კალათა სრულად გასუფთავდა.";
@@ -120,7 +115,6 @@ if ($action === 'clear') {
 <h2 class="section-title">თქვენი კალათა</h2>
 
 <?php if (empty($_SESSION['cart'])): ?>
-    <!-- თუ კალათა ცარიელია -->
     <div class="empty-state glass">
         <div class="empty-icon"></div>
         <h2>თქვენი კალათა ცარიელია</h2>
@@ -143,11 +137,9 @@ if ($action === 'clear') {
             <tbody>
                 <?php
                 $grand_total = 0;
-                // პროდუქტების ID-ების მასივის მიღება
                 $ids = array_map('intval', array_keys($_SESSION['cart']));
                 $ids_imploded = implode(',', $ids);
 
-                // ბაზიდან ყვავილების ინფორმაციის წამოღება (ინფორმაცია Table 2-დან)
                 $cart_query = "SELECT f.*, c.name as category_name 
                                FROM flowers f 
                                JOIN categories c ON f.category_id = c.id 
@@ -162,12 +154,13 @@ if ($action === 'clear') {
                 ?>
                         <tr>
                             <td>
-                                <div class="cart-product">
-                                    <img src="assets/images/<?php echo !empty($flower['image_url']) ? htmlspecialchars($flower['image_url']) : 'default_flower.jpg'; ?>"
-                                        class="cart-product-img"
-                                        alt="<?php echo htmlspecialchars($flower['name']); ?>"
-                                        onerror="this.src='https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=100&q=80'">
-                                    <div>
+                          <div class="cart-product">
+            <img src="assets/image/<?php echo !empty($flower['image']) ? htmlspecialchars($flower['image']) : 'default_flower.jpg'; ?>"
+                 class="cart-product-img"
+                 alt="<?php echo htmlspecialchars($flower['name']); ?>"
+                 onerror="this.src='assets/image/default_flower.jpg'">
+            
+            <div>
                                         <h4 style="font-weight: 700;"><?php echo htmlspecialchars($flower['name']); ?></h4>
                                         <span style="font-size: 0.8rem; color: var(--gray);"><?php echo htmlspecialchars($flower['category_name']); ?></span>
                                     </div>
@@ -175,7 +168,6 @@ if ($action === 'clear') {
                             </td>
                             <td style="font-weight: 600;"><?php echo number_format($flower['price'], 2); ?> ₾</td>
                             <td>
-                                <!-- რაოდენობის შეყვანა -->
                                 <input type="number" name="qty[<?php echo $flower['id']; ?>]"
                                     class="qty-input" style="padding: 0.4rem;"
                                     value="<?php echo $qty; ?>" min="1" max="<?php echo $flower['stock']; ?>">
@@ -183,7 +175,7 @@ if ($action === 'clear') {
                             </td>
                             <td style="font-weight: 700; color: var(--primary);"><?php echo number_format($subtotal, 2); ?> ₾</td>
                             <td>
-                                <a href="cart.php?action=remove&id=<?php echo $flower['id']; ?>" class="btn btn-danger btn-sm" style="padding: 0.3rem 0.6rem;">❌ წაშლა</a>
+                                <a href="cart.php?action=remove&id=<?php echo $flower['id']; ?>" class="btn btn-danger btn-sm" style="padding: 0.3rem 0.6rem;"> წაშლა</a>
                             </td>
                         </tr>
                 <?php
@@ -193,16 +185,14 @@ if ($action === 'clear') {
             </tbody>
         </table>
 
-        <!-- კალათის მართვის ღილაკები -->
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
             <div>
-                <a href="catalog.php" class="btn btn-outline">🛒 შოპინგის გაგრძელება</a>
-                <a href="cart.php?action=clear" class="btn btn-danger btn-outline" style="color: #e63946; border-color: #e63946;">🗑️ კალათის დაცლა</a>
+                <a href="catalog.php" class="btn btn-outline"> შოპინგის გაგრძელება</a>
+                <a href="cart.php?action=clear" class="btn btn-danger btn-outline" style="color: #e63946; border-color: #e63946;"> კალათის დაცლა</a>
             </div>
-            <button type="submit" class="btn btn-secondary">🔄 კალათის განახლება</button>
+            <button type="submit" class="btn btn-secondary">კალათის განახლება</button>
         </div>
 
-        <!-- ჯამური თანხა და ჩექაუთი -->
         <div class="cart-totals glass">
             <h3 style="margin-bottom: 1.5rem; text-align: center;">შეკვეთის ჯამი</h3>
             <div class="cart-total-row">
@@ -211,7 +201,7 @@ if ($action === 'clear') {
             </div>
             <div class="cart-total-row">
                 <span>მიწოდება:</span>
-                <span style="color: var(--secondary); font-weight: 600;">უფასო 🚚</span>
+                <span style="color: var(--secondary); font-weight: 600;">უფასო </span>
             </div>
             <div class="cart-total-row grand-total">
                 <span>სულ ჯამი:</span>

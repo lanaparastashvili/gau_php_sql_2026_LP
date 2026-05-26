@@ -30,7 +30,6 @@ $current_page = basename($_SERVER['PHP_SELF']);
             <span>🌸</span> Flore
         </a>
 
-        <!-- მენიუ -->
         <nav>
             <ul>
                 <li class="<?php echo $current_page == 'index.php' ? 'active' : ''; ?>">
@@ -40,7 +39,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
                     <a href="catalog.php">კატალოგი</a>
                 </li>
                 <li class="<?php echo $current_page == 'cart.php' ? 'active' : ''; ?>">
-                    <a href="cart.php">კალათა 🛒 (<?php echo $cart_count; ?>)</a>
+                    <a href="cart.php">კალათა  (<?php echo $cart_count; ?>)</a>
                 </li>
                 
                 <?php if (isLoggedIn()): ?>
@@ -49,14 +48,14 @@ $current_page = basename($_SERVER['PHP_SELF']);
                     
                     <?php if (isAdmin()): ?>
                         
-                        <li class="<?php echo $current_page == 'admin_dashboard.php' ? 'active' : ''; ?>">
-                            <a href="admin_dashboard.php" class="badge badge-admin">ადმინ პანელი 🛠️</a>
+                        <li class="<?php echo $current_page == 'admin_flowers.php' ? 'active' : ''; ?>">
+                            <a href="admin_flowers.php" class="badge badge-admin">ადმინ პანელი </a>
                         </li>
                     <?php endif; ?>
 
                     <li>
                         <span style="font-size: 0.9rem; font-weight: 600; color: var(--gray);">
-                            👋 <?php echo htmlspecialchars($_SESSION['user_name']); ?>
+                             <?php echo htmlspecialchars($_SESSION['user_name']); ?>
                         </span>
                     </li>
                     <li>

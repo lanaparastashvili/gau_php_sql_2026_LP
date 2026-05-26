@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     console.log("🌸 FloraLux JS Loaded Successfully!");
 
-    // 1. შეტყობინებების (Alerts) ავტომატური დახურვა 4 წამში რბილი ანიმაციით
+    // 1. შეტყობინებების  ავტომატური დახურვა 
     const alerts = document.querySelectorAll('.alert');
     alerts.forEach(alert => {
         // დაველოდოთ 4 წამს
@@ -11,14 +11,14 @@ document.addEventListener("DOMContentLoaded", () => {
             alert.style.opacity = "0";
             alert.style.transform = "translateY(-10px)";
             
-            // გაქრობის ანიმაციის დასრულების შემდეგ წავშალოთ DOM-იდან
+        
             setTimeout(() => {
                 alert.remove();
             }, 600);
         }, 4000);
     });
 
-    // 2. ადმინ პანელის სურათის ცოცხალი პრევიუ (თუ ფორმა გვერდზეა)
+   
     const imageInput = document.getElementById('image_url');
     const imagePreview = document.getElementById('flower_image_preview');
 
@@ -26,7 +26,6 @@ document.addEventListener("DOMContentLoaded", () => {
         imageInput.addEventListener('input', () => {
             const val = imageInput.value.trim();
             if (val) {
-                // თუ რამე წერია, ვცადოთ ატვირთვა
                 if (val.startsWith('http://') || val.startsWith('https://')) {
                     imagePreview.src = val;
                 } else {

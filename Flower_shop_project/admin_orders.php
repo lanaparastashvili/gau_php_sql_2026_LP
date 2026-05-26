@@ -1,9 +1,9 @@
 <?php
-// admin_orders.php - შეკვეთების მართვა
+
 require_once 'header.php';
 require_once 'admin_sidebar.php';
 
-// 1. შეკვეთის სტატუსის განახლება (Update Status)
+// 1. შეკვეთის სტატუსის განახლება 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'])) {
     $order_id = (int)$_POST['order_id'];
     $new_status = trim($_POST['status']);
@@ -34,7 +34,7 @@ $orders_query = "SELECT o.*, u.username
 $orders_result = mysqli_query($conn, $orders_query);
 ?>
 
-<h2 style="margin-bottom: 2rem;">📦 შეკვეთების მართვა</h2>
+<h2 style="margin-bottom: 2rem;"> შეკვეთების მართვა</h2>
 
 <div style="display: flex; flex-direction: column; gap: 2rem;">
     <?php 
@@ -42,7 +42,7 @@ $orders_result = mysqli_query($conn, $orders_query);
         while ($order = mysqli_fetch_assoc($orders_result)): 
             $order_id = $order['id'];
             
-            // შეკვეთის ნივთების წამოღება (ვიყენებთ სწორ `image` სვეტს)
+            // შეკვეთის ნივთების წამოღება 
             $items_query = "SELECT oi.*, f.name as flower_name, f.image 
                             FROM order_items oi 
                             JOIN flowers f ON oi.flower_id = f.id 
@@ -53,7 +53,7 @@ $orders_result = mysqli_query($conn, $orders_query);
             $items_result = mysqli_stmt_get_result($item_stmt);
             mysqli_stmt_close($item_stmt);
 
-            // შეკვეთის სტატუსის შესაბამისი CSS კლასები
+          
             $status_class = 'badge-pending';
             if ($order['status'] === 'Completed') {
                 $status_class = 'badge-completed';
@@ -65,7 +65,7 @@ $orders_result = mysqli_query($conn, $orders_query);
                 <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                     <div>
                         <h3 style="font-weight: 800; color: var(--dark);">შეკვეთა #<?php echo $order_id; ?></h3>
-                        <span style="font-size: 0.85rem; color: var(--gray);">მყიდველი: <b>👤 <?php echo htmlspecialchars($order['username']); ?></b> | თარიღი: <?php echo date('d.m.Y H:i', strtotime($order['order_date'])); ?></span>
+                        <span style="font-size: 0.85rem; color: var(--gray);">მყიდველი: <b> <?php echo htmlspecialchars($order['username']); ?></b> | თარიღი: <?php echo date('d.m.Y H:i', strtotime($order['order_date'])); ?></span>
                     </div>
                     
                     <div style="display: flex; align-items: center; gap: 1rem;">
@@ -121,7 +121,7 @@ $orders_result = mysqli_query($conn, $orders_query);
     else: 
         ?>
         <div class="empty-state glass">
-            <div class="empty-icon">🛒💤</div>
+            <div class="empty-icon"></div>
             <h2>შეკვეთები არ არსებობს</h2>
             <p>მაღაზიაში ჯერ არცერთი შეკვეთა არ გაფორმებულა.</p>
         </div>

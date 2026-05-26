@@ -1,8 +1,6 @@
 <?php
-// checkout.php - შეკვეთის გაფორმება
 require_once 'header.php';
 
-// Ensure database connection is available
 if (!isset($conn)) {
     $dbFile = __DIR__ . '/db.php';
     if (file_exists($dbFile)) {
@@ -34,7 +32,7 @@ $errors = [];
 $order_placed = false;
 $order_id = 0;
 
-// კალათაში არსებული ყვავილების ინფორმაციის და ჯამური თანხის გამოთვლა
+// ჯამური თანხის გამოთვლა
 $ids = array_map('intval', array_keys($_SESSION['cart']));
 $ids_imploded = implode(',', $ids);
 $cart_query = "SELECT * FROM flowers WHERE id IN ($ids_imploded)";
@@ -53,10 +51,8 @@ if ($cart_result) {
     }
 }
 
-// 3. შეკვეთის გაფორმების POST ლოგიკა
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_order'])) {
 
-    // ა) გადავამოწმოთ, ხომ არ აღემატება კალათაში არსებული რაოდენობა ბაზაში არსებულ მარაგს
     foreach ($flowers_in_cart as $flower) {
         if ($flower['order_qty'] > $flower['stock']) {
             $errors[] = "სამწუხაროდ, ყვავილზე «" . $flower['name'] . "» მარაგი არ არის საკმარისი! (ხელმისაწვდომია: " . $flower['stock'] . ")";
@@ -64,13 +60,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_order'])) {
     }
 
     if (empty($errors)) {
-        // ბ) შეკვეთის თავფურცლის ჩაწერა (Table 4: orders)
         $status = 'Pending';
         $order_insert_query = "INSERT INTO orders (user_id, total_price, status) VALUES ($user_id, $grand_total, '$status')";
         if (mysqli_query($conn, $order_insert_query)) {
             $order_id = mysqli_insert_id($conn);
 
-            // გ) თითოეული ნივთის ჩაწერა (Table 5: order_items) და მარაგების შემცირება (Table 2: flowers)
             foreach ($flowers_in_cart as $flower) {
                 $flower_id = (int)$flower['id'];
                 $quantity = (int)$flower['order_qty'];
@@ -83,7 +77,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_order'])) {
                 mysqli_query($conn, $stock_update_query);
             }
 
-            // დ) კალათის გასუფთავება
             $_SESSION['cart'] = [];
             $order_placed = true;
             $_SESSION['success_msg'] = "თქვენი შეკვეთა წარმატებით გაიგზავნა!";
@@ -95,9 +88,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_order'])) {
 ?>
 
 <?php if ($order_placed): ?>
-    <!-- შეკვეთა წარმატებით გაფორმდა -->
     <div class="empty-state glass animated-fade">
-        <div class="empty-icon">🎉🌸</div>
+        <div class="empty-icon"></div>
         <h2 style="color: var(--secondary);">გილოცავთ! შეკვეთა მიღებულია.</h2>
         <p style="margin-top: 1rem; font-size: 1.1rem;">თქვენი შეკვეთის ნომერია: <b>#<?php echo $order_id; ?></b></p>
         <p style="color: var(--gray); font-size: 0.95rem; max-width: 500px; margin: 0.5rem auto 1.5rem auto;">
@@ -105,11 +97,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_order'])) {
         </p>
         <div>
 
-            <a href="catalog.php" class="btn btn-secondary">კატალოგში დაბრუნება 🛍️</a>
+            <a href="catalog.php" class="btn btn-secondary">კატალოგში დაბრუნება </a>
         </div>
     </div>
 <?php else: ?>
-    <!-- შეკვეთის დადასტურების გვერდი -->
     <h2 class="section-title">შეკვეთის დადასტურება</h2>
 
     <?php if (!empty($errors)): ?>
@@ -121,7 +112,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_order'])) {
     <?php endif; ?>
 
     <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem;">
-        <!-- შეკვეთის დეტალები -->
         <div class="glass" style="padding: 2rem;">
             <h3 style="margin-bottom: 1.5rem;">შეკვეთაში შესული ყვავილები</h3>
             <table class="cart-table" style="font-size: 0.95rem;">
@@ -146,22 +136,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_order'])) {
             </table>
 
             <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border-color); font-size: 0.95rem; color: var(--gray);">
-                <p>💡 <b>მიწოდების პირობები:</b> ყვავილების მიწოდება ხორციელდება თბილისის მასშტაბით შეკვეთიდან მაქსიმუმ 2 საათში. კურიერი გადახდის მეთოდს და მისამართს დააზუსტებს ზარით.</p>
+                <p> <b>მიწოდების პირობები:</b> ყვავილების მიწოდება ხორციელდება თბილისის მასშტაბით შეკვეთიდან მაქსიმუმ 2 საათში. კურიერი გადახდის მეთოდს და მისამართს დააზუსტებს ზარით.</p>
             </div>
         </div>
 
-        <!-- მომხმარებლის ინფორმაცია და გადახდა -->
         <div>
             <div class="glass" style="padding: 2rem; position: sticky; top: 100px;">
                 <h3 style="margin-bottom: 1.5rem;">მყიდველის ინფორმაცია</h3>
                 <div style="margin-bottom: 1.5rem;">
                     <div style="margin-bottom: 0.75rem; font-size: 0.95rem;">
                         <span style="color: var(--gray);">მომხმარებელი:</span><br>
-                        <strong>👤 <?php echo htmlspecialchars($_SESSION['user_name']); ?></strong>
+                        <strong> <?php echo htmlspecialchars($_SESSION['user_name']); ?></strong>
                     </div>
                     <div style="margin-bottom: 0.75rem; font-size: 0.95rem;">
                         <span style="color: var(--gray);">საკონტაქტო ელ. ფოსტა:</span><br>
-                        <strong>📧 (წამოღებულია თქვენი პროფილიდან)</strong>
+                        <strong> (წამოღებულია თქვენი პროფილიდან)</strong>
                     </div>
                 </div>
 
@@ -172,7 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_order'])) {
                     </div>
                     <div class="cart-total-row" style="margin-top: 0.5rem;">
                         <span>მიწოდება:</span>
-                        <span style="color: var(--secondary); font-weight: 600;">უფასო 🚚</span>
+                        <span style="color: var(--secondary); font-weight: 600;">უფასო </span>
                     </div>
                     <div class="cart-total-row grand-total" style="margin-top: 1rem;">
                         <span>გადასახდელი თანხა:</span>
@@ -180,11 +169,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_order'])) {
                     </div>
                 </div>
 
-                <!-- დადასტურების ფორმა -->
                 <form action="checkout.php" method="POST">
                     <input type="hidden" name="confirm_order" value="1">
                     <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem; margin-top: 1rem;">
-                        ✅ შეკვეთის დადასტურება
+                         შეკვეთის დადასტურება
                     </button>
                 </form>
             </div>

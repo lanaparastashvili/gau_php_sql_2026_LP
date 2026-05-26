@@ -1,8 +1,7 @@
 <?php
-// admin_sidebar.php - ადმინისტრატორის მენიუ და უფლებების შემოწმება
 require_once 'config.php';
 
-// 1. უსაფრთხოების შემოწმება - მხოლოდ ადმინისტრატორს აქვს წვდომა
+// 1. უსაფრთხოების შემოწმება 
 if (!isAdmin()) {
     $_SESSION['error_msg'] = "ამ გვერდზე შესასვლელად საჭიროა ადმინისტრატორის უფლებები!";
     header("Location: login.php");
@@ -13,7 +12,7 @@ $current_admin_page = basename($_SERVER['PHP_SELF']);
 ?>
 
 <div class="admin-layout">
-    <!-- გვერდითი მენიუ (Sidebar Panel) -->
+   
     <aside class="glass admin-sidebar">
         <h3 style="margin-bottom: 1.5rem; text-align: center; color: var(--primary); font-weight: 800;">🛠️ მართვის პანელი</h3>
         <ul class="admin-menu">
@@ -38,5 +37,4 @@ $current_admin_page = basename($_SERVER['PHP_SELF']);
         </ul>
     </aside>
 
-    <!-- ძირითადი კონტენტი -->
     <div class="glass admin-content">

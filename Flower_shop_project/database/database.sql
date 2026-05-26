@@ -3,7 +3,7 @@
 CREATE DATABASE IF NOT EXISTS `flower_shop_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE `flower_shop_db`;
 
--- 1. კატეგორიების ცხრილი (categories)
+-- 1. კატეგორიების ცხრილი 
 CREATE TABLE IF NOT EXISTS `categories` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `name` VARCHAR(100) NOT NULL,
@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS `categories` (
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 2. ყვავილების/პროდუქტების ცხრილი (flowers)
+-- 2. პროდუქტების ცხრილი 
 CREATE TABLE IF NOT EXISTS `flowers` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `category_id` INT NOT NULL,
@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS `flowers` (
     FOREIGN KEY (`category_id`) REFERENCES `categories`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 3. მომხმარებლების ცხრილი (users)
+-- 3. მომხმარებლების ცხრილი 
 CREATE TABLE IF NOT EXISTS `users` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `username` VARCHAR(100) NOT NULL UNIQUE,
@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS `users` (
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 4. შეკვეთების ცხრილი (orders)
+-- 4. შეკვეთების ცხრილი 
 CREATE TABLE IF NOT EXISTS `orders` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `user_id` INT NOT NULL,
@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS `orders` (
     FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 5. შეკვეთის დეტალების ცხრილი (order_items)
+-- 5. შეკვეთის დეტალების ცხრილი 
 CREATE TABLE IF NOT EXISTS `order_items` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `order_id` INT NOT NULL,
@@ -55,7 +55,7 @@ CREATE TABLE IF NOT EXISTS `order_items` (
     FOREIGN KEY (`flower_id`) REFERENCES `flowers`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 6. შეფასებების/კომენტარების ცხრილი (reviews)
+-- 6. შეფასებების ცხრილი 
 CREATE TABLE IF NOT EXISTS `reviews` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `flower_id` INT NOT NULL,
@@ -67,7 +67,6 @@ CREATE TABLE IF NOT EXISTS `reviews` (
     FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- საწყისი მონაცემების დამატება (Seed Data)
 
 -- კატეგორიები
 INSERT INTO `categories` (`id`, `name`, `description`) VALUES
@@ -87,12 +86,11 @@ INSERT INTO `flowers` (`id`, `category_id`, `name`, `description`, `price`, `ima
 (6, 5, 'სურნელოვანი თეთრი შროშანები', 'თოვლივით თეთრი შროშანების მდიდრული და სურნელოვანი თაიგული.', 55.00, 'lilies_white.jpg', 7);
 
 -- მომხმარებლები
--- პაროლი: 'admin123' (bcrypt ჰეში) -> $2y$10$g5H.rFm7WkWGZ2x/rGZ4O.EwBqP2J7m0b/2lqg.7wL8G5U9Y8t6xG
--- პაროლი: 'user123' (bcrypt ჰეში) -> $2y$10$9a5Cg7lC0u1p1R54z5A2EeN8Yw/UvT7vUvFv5M.B/6e9v4Wp4uO2Wfa (ან გამოვიყენებთ ამავე ჰეშს)
+
 INSERT INTO `users` (`id`, `username`, `email`, `password`, `role`) VALUES
-(1, 'admin', 'admin@floralux.ge', '$2y$10$g5H.rFm7WkWGZ2x/rGZ4O.EwBqP2J7m0b/2lqg.7wL8G5U9Y8t6xG', 'admin'),
-(2, 'nino', 'nino@gmail.com', '$2y$10$g5H.rFm7WkWGZ2x/rGZ4O.EwBqP2J7m0b/2lqg.7wL8G5U9Y8t6xG', 'customer'),
-(3, 'giorgi', 'giorgi@gmail.com', '$2y$10$g5H.rFm7WkWGZ2x/rGZ4O.EwBqP2J7m0b/2lqg.7wL8G5U9Y8t6xG', 'customer');
+(1, 'admin', 'admin@floralux.ge', '123', 'admin'),
+(2, 'nino', 'nino@gmail.com', '123', 'customer'),
+(3, 'giorgi', 'giorgi@gmail.com', '123', 'customer');
 (4, 'lana', 'lana@gmail.com', 'lana2006', 'admin');
 
 -- შეკვეთები

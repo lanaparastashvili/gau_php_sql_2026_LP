@@ -1,12 +1,11 @@
 <?php
-// admin_reviews.php - შეფასებების მართვა
+
 require_once 'header.php';
 require_once 'admin_sidebar.php';
 
-/** @var mysqli $conn */
 global $conn;
 
-// 1. შეფასების წაშლა (Delete Review)
+// 1. შეფასების წაშლა 
 if (isset($_GET['delete'])) {
     $delete_id = (int)$_GET['delete'];
     if ($delete_id > 0) {
@@ -26,7 +25,7 @@ if (isset($_GET['delete'])) {
     exit;
 }
 
-// 2. ყველა შეფასების წამოღება (Joins Table 6: reviews, Table 2: flowers და Table 3: users)
+// 2. ყველა შეფასების წამოღება
 $reviews_query = "SELECT r.*, u.username, f.name as flower_name 
                   FROM reviews r 
                   JOIN users u ON r.user_id = u.id 

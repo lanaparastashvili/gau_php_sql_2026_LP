@@ -1,8 +1,6 @@
 <?php
-// index.php - მთავარი გვერდი
 require_once 'header.php';
 
-// Ensure database connection is available
 if (!isset($conn)) {
     $conn = mysqli_connect('localhost', 'root', '', 'flower_shop');
     if (!$conn) {
@@ -10,11 +8,11 @@ if (!isset($conn)) {
     }
 }
 
-// 1. კატეგორიების წამოღება ბაზიდან (გამოვიყენებთ mysqli_query-ს)
+// 1. კატეგორიების წამოღება ბაზიდან
 $cat_query = "SELECT * FROM categories LIMIT 5";
 $cat_result = mysqli_query($conn, $cat_query);
 
-// 2. პოპულარული/უახლესი ყვავილების წამოღება ბაზიდან
+// 2. უახლესი ყვავილების წამოღება ბაზიდან
 $flower_query = "SELECT f.*, c.name as category_name 
                  FROM flowers f 
                  JOIN categories c ON f.category_id = c.id 
@@ -22,7 +20,6 @@ $flower_query = "SELECT f.*, c.name as category_name
 $flower_result = mysqli_query($conn, $flower_query);
 ?>
 
-<!-- Hero სექცია -->
 <img  class="hero-image" src = "assets/image/3.jpg" >
 <section class="hero glass">
     
@@ -31,15 +28,15 @@ $flower_result = mysqli_query($conn, $flower_query);
         <h1>შექმენი ემოცია <span>ულამაზესი ყვავილებით</span></h1>
         <p>აღმოაჩინე პრემიუმ ხარისხის, ნაზი და სურნელოვანი ყვავილების კომპოზიციები ნებისმიერი განსაკუთრებული დღისთვის. ჩვენ გთავაზობთ სწრაფ მიწოდებასა და საუკეთესო ხარისხს თბილისში.</p>
         <div style="display: flex; justify-content: center; gap: 1rem;">
-            <a href="catalog.php" class="btn btn-primary">კატალოგის დათვალიერება 🌸</a>
+            <a href="catalog.php" class="btn btn-primary">კატალოგის დათვალიერება </a>
             <?php if (!isLoggedIn()): ?>
-                <a href="register.php" class="btn btn-secondary">შემოგვიერთდი 🌟</a>
+                <a href="register.php" class="btn btn-secondary">შემოგვიერთდი </a>
             <?php endif; ?>
         </div>
     </div>
 </section>
 
-<!-- კატეგორიების სექცია (გამოაქვს ინფორმაცია Table 1: categories) -->
+<!-- კატეგორიების სექცია -->
 <section class="section-padding">
     <h2 class="section-title center-title">ყვავილების კატეგორიები</h2>
     <div class="categories-grid">
