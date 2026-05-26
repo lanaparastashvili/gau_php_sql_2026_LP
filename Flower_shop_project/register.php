@@ -57,15 +57,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($errors)) {
 
-        $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+$plain_password = $password;
         $role = 'customer';
 
         $insert_query = "INSERT INTO users (username, email, password, role) VALUES (?, ?, ?, ?)";
         $stmt = $conn ? mysqli_prepare($conn, $insert_query) : null;
 
         if ($stmt) {
-            mysqli_stmt_bind_param($stmt, "ssss", $username, $email, $hashed_password, $role);
-            if (mysqli_stmt_execute($stmt)) {
+mysqli_stmt_bind_param($stmt, "ssss", $username, $email, $plain_password, $role);            if (mysqli_stmt_execute($stmt)) {
 
                 $user_id = mysqli_stmt_insert_id($stmt);
                 $_SESSION['user_name'] = $username;
