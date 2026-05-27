@@ -18,5 +18,20 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 4000);
     });
 
+    const imageInput = document.getElementById('image_url');
+    const imagePreview = document.getElementById('flower_image_preview');
 
+    if (imageInput && imagePreview) {
+        imageInput.addEventListener('input', () => {
+            const val = imageInput.value.trim();
+            if (val) {
+                if (val.startsWith('http://') || val.startsWith('https://')) {
+                    imagePreview.src = val;
+                } else {
+                    imagePreview.src = "assets/images/" + val;
+                }
+            } else {
+            }
+        });
+    }
 });
